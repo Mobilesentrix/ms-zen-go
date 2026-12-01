@@ -72,6 +72,18 @@ type DatabaseConfig struct {
 	Connections   map[string]DatabaseConnection `json:"connections"`
 	Default       string                        `json:"default,omitempty"`
 	WorkerThreads *uint32                       `json:"workerThreads,omitempty"`
+	// ReadCache limits the opt-in read cache; nil takes the plug-in defaults.
+	ReadCache *ReadCacheConfig `json:"readCache,omitempty"`
+}
+
+// ReadCacheConfig limits the read cache that keeps the rows of database steps
+// with "cache": {"ttlSeconds": n}. Nil fields take the plug-in defaults: 64 MiB,
+// 2 MiB and 10000 rows per answer. MaxBytes 0 turns it off. A step's TTL is at
+// least 30 s, with no maximum.
+type ReadCacheConfig struct {
+	MaxBytes      *uint64 `json:"maxBytes,omitempty"`
+	MaxEntryBytes *uint64 `json:"maxEntryBytes,omitempty"`
+	MaxEntryRows  *uint64 `json:"maxEntryRows,omitempty"`
 }
 
 func (c DatabaseConfig) validate() error {
