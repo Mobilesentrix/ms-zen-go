@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.1.6-ms.18
+
+Libraries rebuilt from the zen fork at commit cfd9135 (linux amd64 and arm64; C header: two functions added).
+
+- Read cache for database steps: a step with `"cache": {"ttlSeconds": n}` keeps its read-only answer in the
+  engine for `n` seconds (at least 30, no maximum), shared by every rule and caller asking the same question.
+  `DatabaseConfig.ReadCache` (`MaxBytes`, `MaxEntryBytes`, `MaxEntryRows`) sets the limits.
+- `ReadCache` interface on the engine: `FlushReadCache(instance)` (empty: everything) and `ReadCacheStats()`.
+
 ## v2.1.6-ms.17
 
 Libraries rebuilt from the zen fork at commit 5f2abea (linux amd64 and arm64; C header unchanged).
