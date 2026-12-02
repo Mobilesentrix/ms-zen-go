@@ -1,14 +1,14 @@
 Provenance of the libzen_ffi libraries in deps/ (one entry per file).
 
 deps/linux_amd64/libzen_ffi.a
-  source:   the MobileSentrix zen fork (FORK.md there), commit a9e7b34 (branch feat/db-read-cache)
+  source:   the MobileSentrix zen fork (FORK.md there), commit a9e7b34 (master)
   compiler: rustc 1.100.0 (0ef1bc386 2026-11-09), image rust:1-bookworm (glibc 2.36)
   target:   x86_64-unknown-linux-gnu, cargo build --release -p zen-ffi (Cargo.lock as committed), strip --strip-debug
   sha256:   769b8145b3715876a18c7f5d156ccea0762d3f44817cab6ef06eec20bee948bc
   status:   supported
 
 deps/linux_arm64/libzen_ffi.a
-  source:   the MobileSentrix zen fork (FORK.md there), commit a9e7b34 (branch feat/db-read-cache)
+  source:   the MobileSentrix zen fork (FORK.md there), commit a9e7b34 (master)
   compiler: rustc 1.100.0 (0ef1bc386 2026-11-09), image rust:1-bookworm (glibc 2.36), aarch64-linux-gnu-gcc (Debian 12.2.0)
   target:   aarch64-unknown-linux-gnu, cargo build --release -p zen-ffi --target aarch64-unknown-linux-gnu (Cargo.lock as committed), aarch64-linux-gnu-strip --strip-debug
   sha256:   5074fa7a51b5e05564481e381c19b3697f9617f8bf24952521a9d19befd93fce
