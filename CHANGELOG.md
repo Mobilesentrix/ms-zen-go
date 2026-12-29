@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.6-ms.19
+
+Libraries rebuilt from the zen fork at commit bacd1bc6 (linux amd64 and arm64; C header unchanged).
+
+- Database node on StarRocks 4.1.8: queries failed with `1064 Not Found prepared statement`, because the server
+  can run a statement's close before the execute sent ahead of it. The close is now sent after the result has
+  been read. Each query is still prepared once and never reused; a connection whose query timed out or was
+  cancelled is closed instead of going back to the pool.
+- `StatementCacheCapacity` 0 on mysql, mariadb and starrocks connections now counts as 1 (0 would bring back the
+  close-before-result path).
+
 ## v2.1.6-ms.18
 
 Libraries rebuilt from the zen fork at commit a9e7b34 (linux amd64 and arm64; C header: two functions added).
